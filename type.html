@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Типографика — брендбук «Обжиг»</title>
   <link rel="stylesheet" href="common.css">
+  <style>
+    .type-intro { max-width: 62ch; margin-bottom: 28px; }
+    .type-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .type-panel, .type-preview { min-width: 0; padding: 20px; border: 1px solid var(--accent); border-radius: 12px; }
+    .type-panel fieldset { min-width: 0; margin: 0 0 24px; padding: 16px; border: 1px solid var(--accent); border-radius: 10px; }
+    .type-panel legend { padding: 0 6px; font-weight: 700; }
+    .type-font-option { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--accent); }
+    .type-font-option:last-child { border-bottom: 0; }
+    .type-font-option input { width: auto; min-height: 24px; margin-top: 4px; }
+    .type-font-name { font-weight: 700; }
+    .type-font-description, .type-license { display: block; font-size: 14px; }
+    .type-font-sample { display: block; margin-top: 8px; font-size: 20px; }
+    .type-range-value { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .type-range { width: 100%; accent-color: var(--accent); }
+    .type-preview { background: color-mix(in srgb, var(--bg), var(--accent) 7%); overflow-wrap: anywhere; }
+    .type-sample-main { margin: 16px 0; font-family: var(--brand-font, var(--font-main)); font-size: var(--brand-size, var(--font-size-title)); font-weight: var(--brand-weight, var(--font-weight-title)); line-height: 1.2; overflow-wrap: anywhere; }
+    .type-sample-slogan { margin: 16px 0; font-family: var(--brand-font, var(--font-main)); font-size: calc(var(--brand-size, var(--font-size-title)) * 0.6); font-weight: var(--brand-weight, var(--font-weight-title)); line-height: 1.35; overflow-wrap: anywhere; }
+    .type-sample-body { font-family: var(--brand-font, var(--font-main)); font-size: 18px; font-weight: var(--brand-weight, var(--font-weight-title)); overflow-wrap: anywhere; }
+    .type-caption { margin: 20px 0 0; font-size: 14px; }
+    @media (max-width: 680px) {
+      .type-controls { grid-template-columns: 1fr; }
+      .type-panel, .type-preview { padding: 16px; }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -23,7 +47,50 @@
   <main>
     <p id="storage-message" class="notice" role="status" hidden></p>
     <h1>Типографика</h1>
-    <p>Раздел в разработке.</p>
+    <p class="type-intro">Выберите шрифт, размер и насыщенность. Образец ниже показывает результат сразу.</p>
+
+    <div class="type-controls">
+      <section class="type-panel" aria-label="Настройки типографики">
+        <div class="field">
+          <label for="preview-text">Текст для пробы</label>
+          <textarea id="preview-text" rows="2" maxlength="120" aria-describedby="preview-hint preview-count preview-error"></textarea>
+          <p id="preview-hint" class="hint">Введите фразу, которую хотите увидеть шрифтом. До 120 символов.</p>
+          <p id="preview-count" class="hint" aria-live="polite">0 / 120</p>
+          <p id="preview-error" class="error" hidden>Введите фразу для предпросмотра. Пока показан демонстрационный текст.</p>
+        </div>
+
+        <fieldset>
+          <legend>Шрифт</legend>
+          <div id="font-options"></div>
+        </fieldset>
+
+        <div class="field">
+          <div class="type-range-value">
+            <label for="font-size">Размер текста, px</label>
+            <output id="font-size-output" for="font-size">32 px</output>
+          </div>
+          <input class="type-range" type="range" id="font-size" min="20" max="56" step="2">
+        </div>
+
+        <div class="field">
+          <label for="font-weight">Насыщенность</label>
+          <select id="font-weight">
+            <option value="400">Обычная — 400</option>
+            <option value="500">Средняя — 500</option>
+            <option value="600">Полужирная — 600</option>
+            <option value="700">Жирная — 700</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="type-preview" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Образец</h2>
+        <p id="type-sample-main" class="type-sample-main"></p>
+        <p id="type-sample-slogan" class="type-sample-slogan"></p>
+        <p id="type-sample-body" class="type-sample-body"></p>
+        <p id="type-caption" class="type-caption"></p>
+      </section>
+    </div>
   </main>
 
   <script type="module" src="js/type.js"></script>
