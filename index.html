@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бриф — брендбук «Обжиг»</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header>
+    <strong>Брендбук «Обжиг»</strong>
+    <nav aria-label="Разделы брендбука">
+      <ul>
+        <li><a href="index.html" aria-current="page">Бриф</a></li>
+        <li><a href="color.html">Цвет</a></li>
+        <li><a href="type.html">Типографика</a></li>
+        <li><a href="apply.html">Макеты</a></li>
+        <li><a href="result.html">Итог</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p id="storage-message" class="notice" role="status" hidden></p>
+
+    <h1 id="brand-title">Обжиг</h1>
+    <p id="slogan-preview">Тепло, которое держишь в руках</p>
+
+    <form id="brief-form" novalidate>
+      <h2>Бриф</h2>
+
+      <div class="field">
+        <label for="name">Название бренда <span aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" maxlength="60" required
+               aria-describedby="name-hint name-error">
+        <p id="name-hint" class="hint">Например: «Обжиг». До 60 символов.</p>
+        <p id="name-error" class="error" hidden>Введите название бренда.</p>
+      </div>
+
+      <div class="field">
+        <label for="slogan">Слоган <span aria-hidden="true">*</span></label>
+        <input id="slogan" name="slogan" type="text" maxlength="90" required
+               aria-describedby="slogan-hint slogan-error">
+        <p id="slogan-hint" class="hint">Короткая фраза, которая появится на постере.</p>
+        <p id="slogan-error" class="error" hidden>Введите слоган.</p>
+      </div>
+
+      <div class="field">
+        <label for="audience">Аудитория</label>
+        <textarea id="audience" name="audience" rows="3" maxlength="300"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="goal">Цель бренда</label>
+        <textarea id="goal" name="goal" rows="2" maxlength="300"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="character">Характер (3 слова)</label>
+        <input id="character" name="character" type="text" maxlength="100">
+      </div>
+
+      <p class="hint">
+        Данные хранятся только в этом браузере и не отправляются на сервер.
+        Ссылка не переносит изменения другому человеку.
+      </p>
+
+      <div class="actions">
+        <a class="button" href="color.html">Дальше: выбрать цвет</a>
+        <button type="button" id="reset" class="secondary">Сбросить к демо-данным</button>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="js/brief.js"></script>
+</body>
+</html>

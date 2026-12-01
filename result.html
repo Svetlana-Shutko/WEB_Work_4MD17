@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Итог — брендбук «Обжиг»</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header class="no-print">
+    <strong>Брендбук «Обжиг»</strong>
+    <nav aria-label="Разделы брендбука">
+      <ul>
+        <li><a href="index.html">Бриф</a></li>
+        <li><a href="color.html">Цвет</a></li>
+        <li><a href="type.html">Типографика</a></li>
+        <li><a href="apply.html">Макеты</a></li>
+        <li><a href="result.html" aria-current="page">Итог</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p id="storage-message" class="notice no-print" role="status" hidden></p>
+
+    <div class="no-print">
+      <h1>Итоговый брендбук</h1>
+      <p>В окне печати выберите «Сохранить как PDF».</p>
+      <button type="button" id="print-btn">Печать / PDF</button>
+    </div>
+
+    <section aria-label="Содержимое брендбука">
+      <h2 id="result-name"></h2>
+      <p id="result-slogan"></p>
+    </section>
+  </main>
+
+  <script type="module" src="js/result.js"></script>
+</body>
+</html>
