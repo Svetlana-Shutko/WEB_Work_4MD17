@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6EFE6">
   <title>Цвет — брендбук «Обжиг»</title>
   <link rel="stylesheet" href="common.css">
 </head>
-<body>
+<body class="color-page">
   <header>
-    <strong>Брендбук «Обжиг»</strong>
+    <a class="brand-mark" href="index.html" aria-label="Обжиг — главная">ОБЖИГ<span> / БРЕНДБУК</span></a>
     <nav aria-label="Разделы брендбука">
       <ul>
         <li><a href="index.html">Бриф</a></li>
@@ -20,10 +21,74 @@
     </nav>
   </header>
 
-  <main>
+  <main class="color-main">
     <p id="storage-message" class="notice" role="status" hidden></p>
-    <h1>Цвет</h1>
-    <p>Раздел в разработке.</p>
+    <section class="color-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> ВИЗУАЛЬНАЯ СИСТЕМА · 02</p>
+        <h1>Цвет — это<br><em>ощущение.</em></h1>
+      </div>
+      <p class="color-lead">Три состояния одной мастерской: тёплая глина, вечерний жар печи и спокойствие природных оттенков.</p>
+    </section>
+
+    <section class="palette-section" aria-labelledby="palette-heading">
+      <div class="section-bar">
+        <div><p class="eyebrow">02 / ПАЛИТРА</p><h2 id="palette-heading">Выбери настроение</h2></div>
+        <p class="interaction-hint">Нажми на палитру — вся страница изменит оформление</p>
+      </div>
+      <div class="palette-choices" id="palette-choices">
+        <button class="palette-choice" type="button" data-palette="kiln" aria-pressed="false">
+          <span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="palette-choice-meta"><strong>01 / Обжиг</strong><small>Тёплая основа</small></span><span class="choice-arrow">↗</span>
+        </button>
+        <button class="palette-choice" type="button" data-palette="night-kiln" aria-pressed="false">
+          <span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="palette-choice-meta"><strong>02 / Ночная печь</strong><small>Глубокий контраст</small></span><span class="choice-arrow">↗</span>
+        </button>
+        <button class="palette-choice" type="button" data-palette="sage" aria-pressed="false">
+          <span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="palette-choice-meta"><strong>03 / Шалфей</strong><small>Природное равновесие</small></span><span class="choice-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="palette-details" aria-live="polite">
+      <div class="palette-info">
+        <p class="eyebrow">АКТИВНАЯ ПАЛИТРА</p>
+        <h2 id="active-palette-name">Обжиг</h2>
+        <p id="active-palette-description">Тёплая, тактильная основа, напоминающая о глине, бумаге и естественном свете мастерской.</p>
+        <div class="contrast-chip"><span class="contrast-dot"></span><span>Контраст текста и фона</span><strong id="contrast-value">13,8:1</strong></div>
+      </div>
+      <div class="swatches" id="swatches" aria-label="Цвета активной палитры">
+        <button class="swatch" type="button" data-color="#F6EFE6"><span class="swatch-color"></span><span class="swatch-label">Фон</span><code>#F6EFE6</code><span class="copy-hint">Копировать</span></button>
+        <button class="swatch" type="button" data-color="#2B2118"><span class="swatch-color"></span><span class="swatch-label">Текст</span><code>#2B2118</code><span class="copy-hint">Копировать</span></button>
+        <button class="swatch" type="button" data-color="#A34A25"><span class="swatch-color"></span><span class="swatch-label">Акцент</span><code>#A34A25</code><span class="copy-hint">Копировать</span></button>
+        <button class="swatch" type="button" data-color="#F6EFE6"><span class="swatch-color"></span><span class="swatch-label">Текст кнопки</span><code>#F6EFE6</code><span class="copy-hint">Копировать</span></button>
+      </div>
+    </section>
+
+    <section class="color-demo" aria-labelledby="demo-heading">
+      <div class="demo-caption"><p class="eyebrow">03 / В ПРИМЕНЕНИИ</p><h2 id="demo-heading">Так палитра работает в жизни</h2></div>
+      <div class="demo-layout">
+        <article class="demo-poster">
+          <span class="demo-kicker">СТУДИЯ КЕРАМИКИ</span>
+          <div class="demo-pot" aria-hidden="true"><span></span></div>
+          <h3>Вещи,<br><em>к которым</em><br>возвращаются.</h3>
+          <p>Мастер-классы · Посуда ручной работы</p>
+          <a class="demo-button" href="index.html">Найти своё занятие <span>↗</span></a>
+          <span class="demo-number">ОБЖИГ / 001</span>
+        </article>
+        <div class="demo-side">
+          <div class="demo-type-card"><span>ЗАГОЛОВОК</span><strong>Тепло в простых вещах.</strong><small>Manrope / Lora</small></div>
+          <div class="demo-ui-card"><span>ИНТЕРФЕЙС</span><div class="ui-row"><i></i><b></b></div><div class="ui-row short"><i></i><b></b></div><button type="button" id="demo-action">Записаться на мастер-класс</button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-next">
+      <span>СЛЕДУЮЩИЙ РАЗДЕЛ</span>
+      <a href="type.html">Типографика <span aria-hidden="true">↗</span></a>
+    </div>
   </main>
 
   <script type="module" src="js/color.js"></script>

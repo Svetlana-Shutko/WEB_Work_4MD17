@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6EFE6">
   <title>Бриф — брендбук «Обжиг»</title>
   <link rel="stylesheet" href="common.css">
 </head>
-<body>
+<body class="brief-page">
   <header>
-    <strong>Брендбук «Обжиг»</strong>
+    <a class="brand-mark" href="index.html" aria-label="Обжиг — главная">ОБЖИГ<span> / БРЕНДБУК</span></a>
     <nav aria-label="Разделы брендбука">
       <ul>
         <li><a href="index.html" aria-current="page">Бриф</a></li>
@@ -20,56 +21,68 @@
     </nav>
   </header>
 
-  <main>
+  <main class="editorial-main">
     <p id="storage-message" class="notice" role="status" hidden></p>
-
-    <h1 id="brand-title">Обжиг</h1>
-    <p id="slogan-preview">Тепло, которое держишь в руках</p>
-
-    <form id="brief-form" novalidate>
-      <h2>Бриф</h2>
-
-      <div class="field">
-        <label for="name">Название бренда <span aria-hidden="true">*</span></label>
-        <input id="name" name="name" type="text" maxlength="60" required
-               aria-describedby="name-hint name-error">
-        <p id="name-hint" class="hint">Например: «Обжиг». До 60 символов.</p>
-        <p id="name-error" class="error" hidden>Введите название бренда.</p>
+    <section class="brief-hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> ОСНОВА БРЕНДА · 01</div>
+      <h1>Тепло,<br><em>которое</em><br>держишь в руках.</h1>
+      <div class="hero-aside">
+        <span class="hero-index">01 — 05</span>
+        <p>«Обжиг» — пространство, где глина становится частью повседневных маленьких ритуалов.</p>
       </div>
+      <div class="hero-stamp" aria-hidden="true">О<br>Б</div>
+    </section>
 
-      <div class="field">
-        <label for="slogan">Слоган <span aria-hidden="true">*</span></label>
-        <input id="slogan" name="slogan" type="text" maxlength="90" required
-               aria-describedby="slogan-hint slogan-error">
-        <p id="slogan-hint" class="hint">Короткая фраза, которая появится на постере.</p>
-        <p id="slogan-error" class="error" hidden>Введите слоган.</p>
+    <section class="brief-content" aria-labelledby="brief-heading">
+      <div class="section-intro">
+        <p class="eyebrow">01 / ИДЕЯ</p>
+        <h2 id="brief-heading">Бриф бренда</h2>
+        <p>Коротко о том, что мы создаём, для кого и какое ощущение хотим оставить.</p>
       </div>
-
-      <div class="field">
-        <label for="audience">Аудитория</label>
-        <textarea id="audience" name="audience" rows="3" maxlength="300"></textarea>
+      <div class="brief-grid">
+        <article class="brief-item brief-name">
+          <span class="item-number">01</span>
+          <p class="item-label">Название</p>
+          <h3>«Обжиг»</h3>
+          <p>Имя, в котором звучит главный процесс керамики — превращение мягкой глины в прочную вещь.</p>
+        </article>
+        <article class="brief-item">
+          <span class="item-number">02</span>
+          <p class="item-label">Сфера</p>
+          <h3>Керамика<br>и ручная работа</h3>
+          <p>Студия керамики, мастер-классы и посуда ручной работы.</p>
+        </article>
+        <article class="brief-item brief-audience">
+          <span class="item-number">03</span>
+          <p class="item-label">Аудитория</p>
+          <h3>Горожане<br>25–45 лет</h3>
+          <p>Люди, которые ценят вещи с историей, любят готовить и пить чай дома, ищут особенный подарок или занятие для себя.</p>
+        </article>
+        <article class="brief-item brief-goal">
+          <span class="item-number">04</span>
+          <p class="item-label">Цель</p>
+          <h3>Создать<br>своими руками</h3>
+          <p>Записаться на мастер-класс и заказать посуду.</p>
+        </article>
+        <article class="brief-item brief-character">
+          <span class="item-number">05</span>
+          <p class="item-label">Характер</p>
+          <div class="character-words"><span>Тёплый</span><span>Спокойный</span><span>Честный</span></div>
+          <p>Бренд говорит мягко и открыто, не торопит и не обещает лишнего.</p>
+        </article>
       </div>
+    </section>
 
-      <div class="field">
-        <label for="goal">Цель бренда</label>
-        <textarea id="goal" name="goal" rows="2" maxlength="300"></textarea>
-      </div>
+    <section class="brief-manifesto">
+      <p class="eyebrow">СУТЬ «ОБЖИГА»</p>
+      <p class="manifesto-quote">«Тепло, которое<br><em>держишь в руках</em>»</p>
+      <div class="manifesto-bottom"><span>ГЛИНА · ОГОНЬ · ЧЕЛОВЕК</span><span>БРЕНД-ПЛАТФОРМА / 2026</span></div>
+    </section>
 
-      <div class="field">
-        <label for="character">Характер (3 слова)</label>
-        <input id="character" name="character" type="text" maxlength="100">
-      </div>
-
-      <p class="hint">
-        Данные хранятся только в этом браузере и не отправляются на сервер.
-        Ссылка не переносит изменения другому человеку.
-      </p>
-
-      <div class="actions">
-        <a class="button" href="color.html">Дальше: выбрать цвет</a>
-        <button type="button" id="reset" class="secondary">Сбросить к демо-данным</button>
-      </div>
-    </form>
+    <div class="page-next">
+      <span>СЛЕДУЮЩИЙ РАЗДЕЛ</span>
+      <a href="color.html">Цветовая система <span aria-hidden="true">↗</span></a>
+    </div>
   </main>
 
   <script type="module" src="js/brief.js"></script>
