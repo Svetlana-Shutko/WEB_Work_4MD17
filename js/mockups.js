@@ -52,7 +52,7 @@ export function renderCard(state) {
   article.className = `card ${layoutClass(state.layoutId)}`;
   article.setAttribute('aria-label', 'Карточка для соцсетей');
 
-  const name = document.createElement('h3');
+  const name = document.createElement'h3');
   name.className = 'card__name';
   name.textContent = textOr(state.name, 'Название не задано');
 
