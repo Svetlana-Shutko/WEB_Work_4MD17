@@ -5,6 +5,211 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Итог — брендбук «Обжиг»</title>
   <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="mockups.css">
+  <style>
+    /* ===== Панель управления (на экране, не печатается) ===== */
+    .result-panel {
+      margin: 24px 0 40px;
+      padding: 20px;
+      border: 1px dashed var(--text);
+      border-radius: var(--radius);
+    }
+
+    .result-panel h2 {
+      font-size: 24px;
+      margin: 0 0 8px;
+    }
+
+    .result-panel p {
+      margin: 0 0 12px;
+    }
+
+    /* ===== Обложка ===== */
+    .result-cover {
+      padding: 40px 0 32px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .result-kicker {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .result-title {
+      font-family: var(--brand-font, var(--font-title));
+      font-size: clamp(48px, 10vw, 104px);
+      font-weight: var(--brand-weight, 600);
+      line-height: 1;
+      margin: 0 0 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-cover-slogan {
+      margin: 0;
+      font-size: clamp(20px, 3.5vw, 30px);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    /* ===== Содержание ===== */
+    .result-contents {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(127, 127, 127, 0.35);
+    }
+
+    .result-contents h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+
+    .result-contents ol {
+      margin: 0;
+      padding-left: 24px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .result-contents a {
+      color: var(--text);
+      text-underline-offset: 4px;
+    }
+
+    /* ===== Разделы ===== */
+    .result-section {
+      padding: 32px 0;
+      border-bottom: 1px solid rgba(127, 127, 127, 0.35);
+    }
+
+    .result-section h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 0 0 16px;
+    }
+
+    .result-section > p {
+      margin: 0 0 16px;
+    }
+
+    /* Бриф: подписи и значения */
+    .result-dl {
+      margin: 0;
+    }
+
+    .result-dl > div {
+      display: grid;
+      grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+    }
+
+    .result-dl dt {
+      font-weight: 700;
+    }
+
+    .result-dl dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 560px) {
+      .result-dl > div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    /* Палитра */
+    .result-swatches {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .result-swatch {
+      display: grid;
+      gap: 6px;
+    }
+
+    .result-swatch-color {
+      display: block;
+      height: 96px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(127, 127, 127, 0.5);
+    }
+
+    .result-swatch-name {
+      font-weight: 700;
+    }
+
+    .result-swatch code {
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Шрифт */
+    .result-type-sample {
+      margin: 0 0 12px;
+      font-family: var(--brand-font, var(--font-main));
+      font-size: var(--brand-size, 32px);
+      font-weight: var(--brand-weight, 600);
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    /* Макеты */
+    .result-mockups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .result-mockup {
+      min-width: 0;
+    }
+
+    /* ===== Печать ===== */
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      .result-section,
+      .result-cover,
+      .result-contents,
+      .result-mockup {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .result-section h2 {
+        break-after: avoid;
+      }
+
+      /* Постер и карточка рядом, чтобы раздел помещался на одну страницу */
+      .result-mockups {
+        grid-template-columns: 1fr 1fr;
+        gap: 12mm;
+      }
+
+      .poster,
+      .card {
+        max-width: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="no-print">
@@ -23,16 +228,77 @@
   <main>
     <p id="storage-message" class="notice no-print" role="status" hidden></p>
 
-    <div class="no-print">
-      <h1>Итоговый брендбук</h1>
-      <p>В окне печати выберите «Сохранить как PDF».</p>
-      <button type="button" id="print-btn">Печать / PDF</button>
-    </div>
-
-    <section aria-label="Содержимое брендбука">
-      <h2 id="result-name"></h2>
-      <p id="result-slogan"></p>
+    <!-- Панель управления: на экране есть, в печати скрыта -->
+    <section class="result-panel no-print" aria-labelledby="panel-heading">
+      <h2 id="panel-heading">Печать и сохранение</h2>
+      <p>
+        Нажмите «Печать / PDF» и в окне печати выберите «Сохранить как PDF».
+        Чтобы цвета сохранились, включите «Фоновая графика» (в Chrome это в блоке «Дополнительные настройки»).
+      </p>
+      <div class="actions">
+        <button type="button" id="print-btn">Печать / PDF</button>
+        <button type="button" id="reset-btn" class="secondary">Сбросить демо-данные</button>
+      </div>
+      <p id="result-status" class="hint" role="status"></p>
     </section>
+
+    <!-- Печатаемая часть брендбука -->
+    <div class="result-book">
+      <section class="result-cover">
+        <p class="result-kicker">Брендбук</p>
+        <h1 id="cover-name" class="result-title"></h1>
+        <p id="cover-slogan" class="result-cover-slogan"></p>
+      </section>
+
+      <section class="result-contents" aria-labelledby="contents-heading">
+        <h2 id="contents-heading">Содержание</h2>
+        <ol>
+          <li><a href="#brief">Бриф</a></li>
+          <li><a href="#palette">Палитра</a></li>
+          <li><a href="#font">Шрифт</a></li>
+          <li><a href="#layouts">Композиция и макеты</a></li>
+        </ol>
+      </section>
+
+      <section id="brief" class="result-section" aria-labelledby="brief-heading">
+        <h2 id="brief-heading">1. Бриф</h2>
+        <dl class="result-dl">
+          <div><dt>Название</dt><dd id="out-name"></dd></div>
+          <div><dt>Слоган</dt><dd id="out-slogan"></dd></div>
+          <div><dt>Аудитория</dt><dd id="out-audience"></dd></div>
+          <div><dt>Цель</dt><dd id="out-goal"></dd></div>
+          <div><dt>Характер</dt><dd id="out-character"></dd></div>
+        </dl>
+      </section>
+
+      <section id="palette" class="result-section" aria-labelledby="palette-heading">
+        <h2 id="palette-heading">2. Палитра</h2>
+        <p>
+          Выбрана палитра: <strong id="out-palette-name"></strong>.
+          Контраст текста к фону: <span id="out-palette-contrast"></span> (WCAG).
+        </p>
+        <ul class="result-swatches" id="out-swatches"></ul>
+      </section>
+
+      <section id="font" class="result-section" aria-labelledby="font-heading">
+        <h2 id="font-heading">3. Шрифт</h2>
+        <p>
+          Шрифт: <strong id="out-font-name"></strong>.
+          Лицензия: <span id="out-font-license"></span>.
+        </p>
+        <p id="out-font-sample" class="result-type-sample"></p>
+        <p id="out-font-params"></p>
+      </section>
+
+      <section id="layouts" class="result-section" aria-labelledby="layouts-heading">
+        <h2 id="layouts-heading">4. Композиция и макеты</h2>
+        <p>Выбрана композиция: <strong id="out-layout-name"></strong>.</p>
+        <div class="result-mockups">
+          <div id="poster-slot" class="result-mockup"></div>
+          <div id="card-slot" class="result-mockup"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script type="module" src="js/result.js"></script>
