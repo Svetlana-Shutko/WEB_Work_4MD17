@@ -6,7 +6,7 @@ const { state: initialState, error } = loadState();
 let state = initialState;
 showMessage(error);
 
-// Возвращает значение или подсказку, если поле пустое
+// Возвращает значение или подсказку, если поле пустоеы
 function textOr(value, fallback) {
   const trimmed = String(value ?? '').trim();
   return trimmed || fallback;
