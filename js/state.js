@@ -44,7 +44,7 @@ export function getFont(id) {
   return FONTS.find((f) => f.id === id) ?? FONTS[0];
 }
 
-// Применяет палитру и шрифт ко всей странице через CSS-переменные.
+// Применяет палитру ко всей странице, а параметры шрифта только к образцам и макетам.
 export function applyTheme(state) {
   const palette = getPalette(state.paletteId);
   const font = getFont(state.fontId);
@@ -54,7 +54,8 @@ export function applyTheme(state) {
   root.setProperty('--text', palette.text);
   root.setProperty('--accent', palette.accent);
   root.setProperty('--button-text', palette.buttonText);
-  root.setProperty('--font-main', font.family);
-  root.setProperty('--font-size-title', `${state.fontSize}px`);
-  root.setProperty('--font-weight-title', String(state.fontWeight));
+
+  root.setProperty('--brand-font', font.family);
+  root.setProperty('--brand-size', `${state.fontSize}px`);
+  root.setProperty('--brand-weight', String(state.fontWeight));
 }
