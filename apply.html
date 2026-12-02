@@ -5,6 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Макеты — брендбук «Обжиг»</title>
   <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="mockups.css">
+  <style>
+    .apply-layouts {
+      border: 0;
+      padding: 0;
+      margin: 0 0 8px;
+    }
+    .apply-layouts legend {
+      font-weight: 600;
+      padding: 0;
+      margin-bottom: 8px;
+    }
+    .apply-layouts label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 20px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .apply-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .apply-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr;
+      margin-top: 24px;
+    }
+    @media (min-width: 720px) {
+      .apply-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+    .apply-grid > div {
+      display: flex;
+      justify-content: center;
+    }
+    .apply-grid.is-3d .poster,
+    .apply-grid.is-3d .card {
+      transform: perspective(1000px) rotateY(-12deg) rotateX(6deg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 20px 40px color-mix(in srgb, var(--text) 25%, transparent);
+      will-change: transform;
+    }
+    .apply-grid.is-3d .poster:hover,
+    .apply-grid.is-3d .card:hover,
+    .apply-grid.is-3d .poster:focus-within,
+    .apply-grid.is-3d .card:focus-within {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+      box-shadow: 0 24px 48px color-mix(in srgb, var(--text) 35%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .apply-grid.is-3d .poster,
+      .apply-grid.is-3d .card {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -22,8 +88,37 @@
 
   <main>
     <p id="storage-message" class="notice" role="status" hidden></p>
+
     <h1>Макеты</h1>
-    <p>Раздел в разработке.</p>
+    <p>Выберите композицию — оба макета перестроятся сразу.</p>
+
+    <fieldset class="apply-layouts">
+      <legend>Композиция</legend>
+      <label>
+        <input type="radio" name="layout" value="centered">
+        По центру
+      </label>
+      <label>
+        <input type="radio" name="layout" value="left">
+        По левому краю
+      </label>
+    </fieldset>
+
+    <label class="apply-toggle">
+      <input type="checkbox" id="effect-3d">
+      3D-эффект
+    </label>
+
+    <p id="layout-status" role="status" class="hint"></p>
+
+    <section class="apply-grid" aria-label="Примеры макетов">
+      <div id="poster-slot"></div>
+      <div id="card-slot"></div>
+    </section>
+
+    <div class="actions">
+      <a class="button" href="result.html">Дальше: итоговый брендбук</a>
+    </div>
   </main>
 
   <script type="module" src="js/apply.js"></script>

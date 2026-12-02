@@ -1,0 +1,78 @@
+.poster,
+.card {
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: var(--brand-font, var(--font-main));
+  overflow-wrap: anywhere;
+}
+
+.poster {
+  aspect-ratio: 3 / 4;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card {
+  aspect-ratio: 1 / 1;
+  max-width: 360px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.poster__name,
+.card__name {
+  margin: 0;
+  font-family: var(--brand-font, var(--font-main));
+  font-size: var(--brand-size, var(--font-size-title));
+  font-weight: var(--brand-weight, var(--font-weight-title));
+  line-height: 1.15;
+}
+
+.poster__slogan,
+.card__slogan {
+  margin: 0;
+  font-family: var(--brand-font, var(--font-main));
+  font-size: calc(var(--brand-size, var(--font-size-title)) * 0.5);
+  font-weight: var(--brand-weight, var(--font-weight-title));
+}
+
+.poster__meta,
+.card__meta {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.poster__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.layout-centered {
+  text-align: center;
+  align-items: center;
+}
+
+.layout-centered .poster__meta {
+  justify-content: center;
+}
+
+.layout-left {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.layout-left .poster__meta {
+  justify-content: flex-start;
+}
